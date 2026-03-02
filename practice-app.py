@@ -20,6 +20,14 @@ def add_item():
         db.close()
     return redirect(url_for("index"))
 
+@app.route("/delete/<int:item_id>", methods=["POST"])
+def delete_item(item_id):
+    db = get_db()
+    db.execute("DELETE FROM items WHERE id = ?", (item_id,))
+    db.commit()
+    db.close()
+    return redirect(url_for("index"))
+
 if __name__ == "__main__":
     init_db()
     app.run(debug=True, port=5000)
